@@ -45,3 +45,7 @@ Thumbs.db
 data/dask_spill/
 *.lock
 *.sha256
+data/ground_truth_mutations.json
+reports/*
+!reports/final_review_audit/
+!reports/master_pipeline/

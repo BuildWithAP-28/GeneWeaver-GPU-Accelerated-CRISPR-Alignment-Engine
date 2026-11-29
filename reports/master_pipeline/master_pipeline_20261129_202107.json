@@ -1,0 +1,1471 @@
+{
+    "session_id": "20261129_202107",
+    "timestamp": "2026-11-29T20:21:08.830228",
+    "hardware": {
+        "gpu_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "backend_mode": "CUDA_SHARED_SRAM",
+        "cuda_active": true,
+        "compute_capability": "8.6",
+        "biopython_active": true,
+        "dask_workers": 2,
+        "logical_cores": 16,
+        "total_ram_gb": 15.708499908447266,
+        "available_ram_gb": 6.624065399169922,
+        "hostname": "DESKTOP-06S7P6V"
+    },
+    "total_chunks": 20,
+    "total_volume_mb": 2.5,
+    "total_gpu_matches": 211,
+    "total_red_snps": 125,
+    "mean_sram_ms": 0.269,
+    "mean_bandwidth_gbs": 0.61,
+    "mean_severity": 92.49,
+    "peak_severity": 100.0,
+    "worker_distribution": {
+        "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8": 10,
+        "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e": 10
+    },
+    "cryptographic_digest": "3b359dfb6a26ab17f1d2fa4c74006c3a4d3bd09b0f2dd95b89d5f77ebb1aaf0d",
+    "records": [
+        {
+            "record_id": "MST_A5E2B30E",
+            "locus_tag": "BRCA1-EX11:1200",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 11,
+            "shared_sram_ms": 0.244,
+            "sram_bandwidth_gbs": 0.5,
+            "reference_seq": "ATGCTGTCTAGAGAGTAACATACGACTATGAGAGCAATTGCTCGAATGGGGGACGGCTATAAAGATGCATACCCTCCCTTGTAC",
+            "query_seq": "ATGCTGTCTCGAGAGTAACATACGACTATGAGAGCACTTGCTCGAACGGGGGAAGACTCTAAAGATGCATACCCTGCCTTGTAC",
+            "complement_seq": "TACGACAGAGCTCTCATTGTATGCTGATACTCTCGTGAACGAGCTTGCCCCCTTCTGAGATTTCTACGTATGGGACGGAACATG",
+            "mismatch_count": 7,
+            "identity_pct": 91.67,
+            "pam_index": 46,
+            "peak_severity": 100.0,
+            "gc_content_pct": 49.96,
+            "snps": [
+                {
+                    "position": 9,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 37,
+                    "severity": 5.0
+                },
+                {
+                    "position": 36,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 10,
+                    "severity": 72.0
+                },
+                {
+                    "position": 46,
+                    "ref_base": "T",
+                    "query_base": "C",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 0,
+                    "severity": 86.0
+                },
+                {
+                    "position": 53,
+                    "ref_base": "C",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 0,
+                    "severity": 100.0
+                },
+                {
+                    "position": 55,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 2,
+                    "severity": 81.18
+                },
+                {
+                    "position": 58,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 5,
+                    "severity": 86.0
+                },
+                {
+                    "position": 75,
+                    "ref_base": "C",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 22,
+                    "severity": 38.4
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122741.675016
+        },
+        {
+            "record_id": "MST_2B7714D6",
+            "locus_tag": "TP53-EX07:1260",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 15,
+            "shared_sram_ms": 0.183,
+            "sram_bandwidth_gbs": 0.67,
+            "reference_seq": "CTACTCGCTCCACGGCGTTGACCACTCATTGATTCGATGGCAAACATCAACAGGCCGAGCGGTGGATAGACTTTCCCTGGCCGA",
+            "query_seq": "CTACTCGCTCCACGGCGTTGACCACTCATTCGTTCAATGGCAAACATCAACAGGCTGAGCGGTGGATAGACTTTCCCTGGCCCA",
+            "complement_seq": "GATGAGCGAGGTGCCGCAACTGGTGAGTAAGCAAGTTACCGTTTGTAGTTGTCCGACTCGCCACCTATCTGAAAGGGACCGGGT",
+            "mismatch_count": 5,
+            "identity_pct": 94.05,
+            "pam_index": 12,
+            "peak_severity": 86.0,
+            "gc_content_pct": 49.8,
+            "snps": [
+                {
+                    "position": 30,
+                    "ref_base": "G",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 7,
+                    "severity": 80.4
+                },
+                {
+                    "position": 31,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 6,
+                    "severity": 71.55
+                },
+                {
+                    "position": 35,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 2,
+                    "severity": 81.18
+                },
+                {
+                    "position": 55,
+                    "ref_base": "C",
+                    "query_base": "T",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 4,
+                    "severity": 76.37
+                },
+                {
+                    "position": 82,
+                    "ref_base": "G",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 5,
+                    "severity": 86.0
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122741.7018991
+        },
+        {
+            "record_id": "MST_EB32484B",
+            "locus_tag": "EGFR-EX19:1320",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 7,
+            "shared_sram_ms": 0.471,
+            "sram_bandwidth_gbs": 0.26,
+            "reference_seq": "TTATTGACTAATTACGCAGCGCCATTCAACAGGCCACCTTATAAGATCCGACGGACCGGCCTCTATTGCAGCTTCCAGGCGCAC",
+            "query_seq": "GTATTGACTAATTACGCAGCGCCATTCAACAGGCCACTTTATAAGACCCGACGGACCGGCCTCTATTGCAGCTTCCAGGCGCAC",
+            "complement_seq": "CATAACTGATTAATGCGTCGCGGTAAGTTGTCCGGTGAAATATTCTGGGCTGCCTGGCCGGAGATAACGTCGAAGGTCCGCGTG",
+            "mismatch_count": 3,
+            "identity_pct": 96.43,
+            "pam_index": 30,
+            "peak_severity": 73.96,
+            "gc_content_pct": 50.02,
+            "snps": [
+                {
+                    "position": 0,
+                    "ref_base": "T",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 30,
+                    "severity": 16.0
+                },
+                {
+                    "position": 37,
+                    "ref_base": "C",
+                    "query_base": "T",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 7,
+                    "severity": 69.14
+                },
+                {
+                    "position": 46,
+                    "ref_base": "T",
+                    "query_base": "C",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 5,
+                    "severity": 73.96
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122741.7121886
+        },
+        {
+            "record_id": "MST_E1B4E9A0",
+            "locus_tag": "KRAS-EX02:1380",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 11,
+            "shared_sram_ms": 0.189,
+            "sram_bandwidth_gbs": 0.65,
+            "reference_seq": "AAGCGATCGGTGGAATCTAGGTTTCGATCTGAGAACCAGTTGAGGAACTTTTAAGTAGTATGACGGGCAGTGATATGATGACTT",
+            "query_seq": "AAGCAATCTGTGGAATCTAGGTTTCGATCTGAGAGCCAGTTGAGGAACTTTTAAGTAGTATGACGGACAGTGATGTGAAGACTT",
+            "complement_seq": "TTCGTTAGACACCTTAGATCCAAAGCTAGACTCTCGGTCAACTCCTTGAAAATTCATCATACTGCCTGTCACTACACTTCTGAA",
+            "mismatch_count": 6,
+            "identity_pct": 92.86,
+            "pam_index": 7,
+            "peak_severity": 97.2,
+            "gc_content_pct": 50.1,
+            "snps": [
+                {
+                    "position": 4,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 3,
+                    "severity": 78.78
+                },
+                {
+                    "position": 8,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 1,
+                    "severity": 97.2
+                },
+                {
+                    "position": 34,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 8,
+                    "severity": 66.74
+                },
+                {
+                    "position": 66,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 2,
+                    "severity": 81.18
+                },
+                {
+                    "position": 74,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 10,
+                    "severity": 61.92
+                },
+                {
+                    "position": 78,
+                    "ref_base": "T",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 14,
+                    "severity": 60.8
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122741.720997
+        },
+        {
+            "record_id": "MST_80DA6818",
+            "locus_tag": "CFTR-EX10:1440",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 10,
+            "shared_sram_ms": 0.855,
+            "sram_bandwidth_gbs": 0.14,
+            "reference_seq": "CTATGGTATATCTCAAACCGACTTTCAGGGAGGGCCCCAGACCGTCCTCTTTCGGAGACCCGATAATAGGATAATATAAGAGCG",
+            "query_seq": "TTATGGTATATCTCAAACCGACATTCAGGGAGGGCCCCAGACCCTCCTCTTTCGGAGACACGAGAATAGGATAATATAAGAGCG",
+            "complement_seq": "AATACCATATAGAGTTTGGCTGTAAGTCCCTCCCGGGGTCTGGGAGGAGAAAGCCTCTGTGCTCTTATCCTATTATATTCTCGC",
+            "mismatch_count": 5,
+            "identity_pct": 94.05,
+            "pam_index": 3,
+            "peak_severity": 88.8,
+            "gc_content_pct": 49.77,
+            "snps": [
+                {
+                    "position": 0,
+                    "ref_base": "C",
+                    "query_base": "T",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 3,
+                    "severity": 78.78
+                },
+                {
+                    "position": 22,
+                    "ref_base": "T",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 43,
+                    "ref_base": "G",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 9,
+                    "severity": 74.8
+                },
+                {
+                    "position": 59,
+                    "ref_base": "C",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 7,
+                    "severity": 80.4
+                },
+                {
+                    "position": 63,
+                    "ref_base": "T",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122741.9417703
+        },
+        {
+            "record_id": "MST_EF7429E6",
+            "locus_tag": "HBB-EX01:1500",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 8,
+            "shared_sram_ms": 0.133,
+            "sram_bandwidth_gbs": 0.92,
+            "reference_seq": "TATACGGCTTTGTCCTTACTATCTGCAGGGCTATAAGAAGATCCTCTAAAGTTTAGGTACCGAAGCGTGTCAAGTGGGAAGTTC",
+            "query_seq": "TATACGGATTTGTCCTTACTATCTGCACGGCTATACGAAGTTCCTCAAAAGTTTAGGTACCGAAACGTGTCAAGTAGGAAGTCC",
+            "complement_seq": "ATATGCCTAAACAGGAATGATAGACGTGCCGATATGCTTCAAGGAGTTTTCAAATCCATGGCTTTGCACAGTTCATCCTTCAGG",
+            "mismatch_count": 8,
+            "identity_pct": 90.48,
+            "pam_index": 4,
+            "peak_severity": 100.0,
+            "gc_content_pct": 49.86,
+            "snps": [
+                {
+                    "position": 7,
+                    "ref_base": "C",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 3,
+                    "severity": 91.6
+                },
+                {
+                    "position": 27,
+                    "ref_base": "G",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 0,
+                    "severity": 100.0
+                },
+                {
+                    "position": 35,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 8,
+                    "severity": 77.6
+                },
+                {
+                    "position": 40,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 13,
+                    "severity": 63.6
+                },
+                {
+                    "position": 46,
+                    "ref_base": "T",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 8,
+                    "severity": 77.6
+                },
+                {
+                    "position": 64,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 10,
+                    "severity": 61.92
+                },
+                {
+                    "position": 75,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 0,
+                    "severity": 86.0
+                },
+                {
+                    "position": 82,
+                    "ref_base": "T",
+                    "query_base": "C",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 7,
+                    "severity": 69.14
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122741.9503327
+        },
+        {
+            "record_id": "MST_FF1EC433",
+            "locus_tag": "MYC-EX03:1560",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 10,
+            "shared_sram_ms": 0.13,
+            "sram_bandwidth_gbs": 0.94,
+            "reference_seq": "AAAGAGCACATGGCGCAGGAACGCAGACGCGAGTCTCTCACATACCTAATTTTATCTAGAAAATCGTGCGGGCTGGTCAGTTAT",
+            "query_seq": "GAAGAGCACACGGCACAGGAACGCAGACGCGAGTCTCTCACATACCTAATTTTATCTAGAAAATCGTGCGTGCTGGGCAGTTAT",
+            "complement_seq": "CTTCTCGTGTGCCGTGTCCTTGCGTCTGCGCTCAGAGAGTGTATGGATTAAAATAGATCTTTTAGCACGCACGACCCGTCAATA",
+            "mismatch_count": 5,
+            "identity_pct": 94.05,
+            "pam_index": 10,
+            "peak_severity": 97.2,
+            "gc_content_pct": 49.57,
+            "snps": [
+                {
+                    "position": 0,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 10,
+                    "severity": 61.92
+                },
+                {
+                    "position": 10,
+                    "ref_base": "T",
+                    "query_base": "C",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 0,
+                    "severity": 86.0
+                },
+                {
+                    "position": 14,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 2,
+                    "severity": 81.18
+                },
+                {
+                    "position": 70,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 1,
+                    "severity": 97.2
+                },
+                {
+                    "position": 76,
+                    "ref_base": "T",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 3,
+                    "severity": 91.6
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122741.9587092
+        },
+        {
+            "record_id": "MST_925EE52A",
+            "locus_tag": "APC-EX15:1620",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 13,
+            "shared_sram_ms": 0.13,
+            "sram_bandwidth_gbs": 0.94,
+            "reference_seq": "GCATAACCGTATTTGGGTCAGATAGGAGTTAGCGCCGTTAAGGCAGGGCGCAGATTTGGGATTTTTCGTGATTATTCAATGCAT",
+            "query_seq": "GTATAACCGTATTTGCGTCAGATAGGAGTTAGCGCCGTTAAGGCAGGTCCCGGATTTAGGATTTTTCGTGATTGTTCAATGCAT",
+            "complement_seq": "CATATTGGCATAAACGCAGTCTATCCTCAATCGCGGCAATTCCGTCCAGGGCCTAAATCCTAAAAAGCACTAACAAGTTACGTA",
+            "mismatch_count": 7,
+            "identity_pct": 91.67,
+            "pam_index": 13,
+            "peak_severity": 97.2,
+            "gc_content_pct": 50.08,
+            "snps": [
+                {
+                    "position": 1,
+                    "ref_base": "C",
+                    "query_base": "T",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 12,
+                    "severity": 57.1
+                },
+                {
+                    "position": 15,
+                    "ref_base": "G",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 1,
+                    "severity": 97.2
+                },
+                {
+                    "position": 47,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 2,
+                    "severity": 94.4
+                },
+                {
+                    "position": 49,
+                    "ref_base": "G",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 51,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 5,
+                    "severity": 73.96
+                },
+                {
+                    "position": 57,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 0,
+                    "severity": 86.0
+                },
+                {
+                    "position": 73,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 16,
+                    "severity": 47.47
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122741.9661921
+        },
+        {
+            "record_id": "MST_EC8ED420",
+            "locus_tag": "BRCA1-EX11:1680",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 15,
+            "shared_sram_ms": 0.528,
+            "sram_bandwidth_gbs": 0.23,
+            "reference_seq": "GTCTGTATCGGAAATACAGGGGGTATACTACCACTCGAGAGCCCTAGATTTCTCGCGAGCTATCGAATGGTTCACATCGGCGGA",
+            "query_seq": "ATGTGTATCGGACAAACAGGGGTTATACTACCACTCGAGAGCCCTAGATTTCTCGCGAGCTATCGAATGGTTCATATCGGCGAA",
+            "complement_seq": "TACACATAGCCTGTTTGTCCCCAATATGATGGTGAGCTCTCGGGATCTAAAGAGCGCTCGATAGCTTACCAAGTATAGCCGCTT",
+            "mismatch_count": 7,
+            "identity_pct": 91.67,
+            "pam_index": 8,
+            "peak_severity": 94.4,
+            "gc_content_pct": 49.66,
+            "snps": [
+                {
+                    "position": 0,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 8,
+                    "severity": 66.74
+                },
+                {
+                    "position": 2,
+                    "ref_base": "C",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 6,
+                    "severity": 83.2
+                },
+                {
+                    "position": 12,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 14,
+                    "ref_base": "T",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 3,
+                    "severity": 91.6
+                },
+                {
+                    "position": 22,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 2,
+                    "severity": 94.4
+                },
+                {
+                    "position": 74,
+                    "ref_base": "C",
+                    "query_base": "T",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 3,
+                    "severity": 78.78
+                },
+                {
+                    "position": 82,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 2,
+                    "severity": 81.18
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.2458367
+        },
+        {
+            "record_id": "MST_18DE371F",
+            "locus_tag": "TP53-EX07:1740",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 10,
+            "shared_sram_ms": 0.237,
+            "sram_bandwidth_gbs": 0.51,
+            "reference_seq": "AACTATACCTGGGTACCGTATCGAGGGCGTTCTCGCTGCGCGTTGTCCTAAGAATTCGTTTCGTATACCTAGATGCTATTGACC",
+            "query_seq": "AACTATACCTGGGTACCGTATCGCGGGCGTTTTCGCTGCGCGTTTTCCTAAGAAGTCGATTCGTATACCCAGATGCGATTGACC",
+            "complement_seq": "TTGATATGGACCCATGGCATAGCGCCCGCAAAAGCGACGCGCAAAAGGATTCTTCAGCTAAGCATATGGGTCTACGCTAACTGG",
+            "mismatch_count": 7,
+            "identity_pct": 91.67,
+            "pam_index": 9,
+            "peak_severity": 100.0,
+            "gc_content_pct": 50.15,
+            "snps": [
+                {
+                    "position": 23,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 0,
+                    "severity": 100.0
+                },
+                {
+                    "position": 31,
+                    "ref_base": "C",
+                    "query_base": "T",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 7,
+                    "severity": 69.14
+                },
+                {
+                    "position": 44,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 20,
+                    "severity": 44.0
+                },
+                {
+                    "position": 54,
+                    "ref_base": "T",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 30,
+                    "severity": 16.0
+                },
+                {
+                    "position": 58,
+                    "ref_base": "T",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 34,
+                    "severity": 5.0
+                },
+                {
+                    "position": 69,
+                    "ref_base": "T",
+                    "query_base": "C",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 45,
+                    "severity": 5.0
+                },
+                {
+                    "position": 76,
+                    "ref_base": "T",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 52,
+                    "severity": 5.0
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.2567914
+        },
+        {
+            "record_id": "MST_FBB26AEA",
+            "locus_tag": "EGFR-EX19:1800",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 6,
+            "shared_sram_ms": 0.219,
+            "sram_bandwidth_gbs": 0.56,
+            "reference_seq": "AATTACCACTGCACCTCTCCCATGCACGTTTCCAGGGGCGAATATATGTCTGCCCTGATTTCCATATGACTTGTCTAGCTGTCG",
+            "query_seq": "AATAACCACTGCACCTCTCCCGTGCACGTTTCCAGGGGCGAATATATGTCTGCCCTGATTTCCATATGACTTGTAGCGCTGTCG",
+            "complement_seq": "TTATTGGTGACGTGGAGAGGGCACGTGCAAAGGTCCCCGCTTATATACAGACGGGACTAAAGGTATACTGAACATCGCGACAGC",
+            "mismatch_count": 5,
+            "identity_pct": 94.05,
+            "pam_index": 33,
+            "peak_severity": 57.1,
+            "gc_content_pct": 49.86,
+            "snps": [
+                {
+                    "position": 3,
+                    "ref_base": "T",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 30,
+                    "severity": 16.0
+                },
+                {
+                    "position": 21,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 12,
+                    "severity": 57.1
+                },
+                {
+                    "position": 74,
+                    "ref_base": "C",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 39,
+                    "severity": 5.0
+                },
+                {
+                    "position": 75,
+                    "ref_base": "T",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 40,
+                    "severity": 5.0
+                },
+                {
+                    "position": 76,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 41,
+                    "severity": 5.0
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.2642675
+        },
+        {
+            "record_id": "MST_8195313A",
+            "locus_tag": "KRAS-EX02:1860",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 7,
+            "shared_sram_ms": 0.158,
+            "sram_bandwidth_gbs": 0.77,
+            "reference_seq": "TGTGAGCGGTCCGCCCTCGGGGAGAAAATCATGCTTTACTAACTTAAGACTCCATACAGTGCGCCCGGATTGGGTATATGATTT",
+            "query_seq": "CGTGAGCGGTCCGCCCTCGGGGAGTAAATCTTGCTTTACTAACTTGAGACTCCATTCAGTGCGCCCGGATTGTGTTTACGATTT",
+            "complement_seq": "GCACTCGCCAGGCGGGAGCCCCTCATTTAGAACGAAATGATTGAACTCTGAGGTAAGTCACGCGGGCCTAACACAAATGCTAAA",
+            "mismatch_count": 8,
+            "identity_pct": 90.48,
+            "pam_index": 6,
+            "peak_severity": 97.2,
+            "gc_content_pct": 50.12,
+            "snps": [
+                {
+                    "position": 0,
+                    "ref_base": "T",
+                    "query_base": "C",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 6,
+                    "severity": 71.55
+                },
+                {
+                    "position": 24,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 5,
+                    "severity": 86.0
+                },
+                {
+                    "position": 30,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 11,
+                    "severity": 69.2
+                },
+                {
+                    "position": 45,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 20,
+                    "severity": 37.84
+                },
+                {
+                    "position": 55,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 10,
+                    "severity": 72.0
+                },
+                {
+                    "position": 72,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 1,
+                    "severity": 97.2
+                },
+                {
+                    "position": 75,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 78,
+                    "ref_base": "T",
+                    "query_base": "C",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 7,
+                    "severity": 69.14
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.2729266
+        },
+        {
+            "record_id": "MST_F2BB29A8",
+            "locus_tag": "CFTR-EX10:1920",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 11,
+            "shared_sram_ms": 0.398,
+            "sram_bandwidth_gbs": 0.31,
+            "reference_seq": "CGTCTAGCGGAATACCGGGGGTCGCGGACATGAACGAGTAACAGAACGAAACACAAGATTTGAAGTTGTGACATTCCTTTCGAT",
+            "query_seq": "CGTCTCGCGGAATACCGGGAGTCGCAGACATAAACGAGTAACGGAACGAAACACTAGATCTGAAGTTGTGACATTCCTTTAGAT",
+            "complement_seq": "GCAGAGCGCCTTATGGCCCTCAGCGTCTGTATTTGCTCATTGCCTTGCTTTGTGATCTAGACTTCAACACTGTAAGGAAATCTA",
+            "mismatch_count": 8,
+            "identity_pct": 90.48,
+            "pam_index": 7,
+            "peak_severity": 94.4,
+            "gc_content_pct": 49.79,
+            "snps": [
+                {
+                    "position": 5,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 2,
+                    "severity": 94.4
+                },
+                {
+                    "position": 19,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 1,
+                    "severity": 83.59
+                },
+                {
+                    "position": 25,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 1,
+                    "severity": 83.59
+                },
+                {
+                    "position": 31,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 7,
+                    "severity": 69.14
+                },
+                {
+                    "position": 42,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 18,
+                    "severity": 42.66
+                },
+                {
+                    "position": 54,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 30,
+                    "severity": 16.0
+                },
+                {
+                    "position": 59,
+                    "ref_base": "T",
+                    "query_base": "C",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 35,
+                    "severity": 5.0
+                },
+                {
+                    "position": 80,
+                    "ref_base": "C",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 56,
+                    "severity": 5.0
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.5376943
+        },
+        {
+            "record_id": "MST_A9FF2627",
+            "locus_tag": "HBB-EX01:1980",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 9,
+            "shared_sram_ms": 0.135,
+            "sram_bandwidth_gbs": 0.91,
+            "reference_seq": "CTTTGGCCTAACAAGTTCAGGGGTGTCTACCTAGAGATGTTGAGCTCGGTACTTGTTGCGGCAAACGGACATAATGAGGAAACA",
+            "query_seq": "CTTTGGCCTAACAAGGTCAGGTGTGTCTACATAGAGATTTTGAGCTCGGTACTTGTTGCGGCAAACGCGCATAATGAGGAAACA",
+            "complement_seq": "GAAACCGGATTGTTCCAGTCCACACAGATGTATCTCTAAAACTCGAGCCATGAACAACGCCGTTTGCGCGTATTACTCCTTTGT",
+            "mismatch_count": 6,
+            "identity_pct": 92.86,
+            "pam_index": 3,
+            "peak_severity": 97.2,
+            "gc_content_pct": 49.98,
+            "snps": [
+                {
+                    "position": 15,
+                    "ref_base": "T",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 3,
+                    "severity": 91.6
+                },
+                {
+                    "position": 21,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 1,
+                    "severity": 97.2
+                },
+                {
+                    "position": 30,
+                    "ref_base": "C",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 10,
+                    "severity": 72.0
+                },
+                {
+                    "position": 38,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 8,
+                    "severity": 77.6
+                },
+                {
+                    "position": 67,
+                    "ref_base": "G",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 2,
+                    "severity": 94.4
+                },
+                {
+                    "position": 68,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 3,
+                    "severity": 78.78
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.5470489
+        },
+        {
+            "record_id": "MST_7B623643",
+            "locus_tag": "MYC-EX03:2040",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 6,
+            "shared_sram_ms": 0.172,
+            "sram_bandwidth_gbs": 0.71,
+            "reference_seq": "GTGCCAGCACTCAAAGCGATTTGCACCTCGTCCGAGCCGGGACTACTGGTGGGACTTCAATAGTAGAGGGAGGCTATACGAATT",
+            "query_seq": "GTGCCAGCGCTTAAAGCGATTTGTACCTCTTCCGAGCCGGTACTACTGGTGGGACTTCAATATTTGAGGGAGGCTATACGAATT",
+            "complement_seq": "CACGGTCGCGAATTTCGCTAAACATGGAGAAGGCTCGGCCATGATGACCACCCTGAAGTTATAAACTCCCTCCGATATGCTTAA",
+            "mismatch_count": 7,
+            "identity_pct": 91.67,
+            "pam_index": 37,
+            "peak_severity": 94.4,
+            "gc_content_pct": 50.42,
+            "snps": [
+                {
+                    "position": 8,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 29,
+                    "severity": 16.17
+                },
+                {
+                    "position": 11,
+                    "ref_base": "C",
+                    "query_base": "T",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 26,
+                    "severity": 23.39
+                },
+                {
+                    "position": 23,
+                    "ref_base": "C",
+                    "query_base": "T",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 14,
+                    "severity": 52.29
+                },
+                {
+                    "position": 29,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 8,
+                    "severity": 77.6
+                },
+                {
+                    "position": 40,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 2,
+                    "severity": 94.4
+                },
+                {
+                    "position": 62,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 64,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 2,
+                    "severity": 94.4
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.5547754
+        },
+        {
+            "record_id": "MST_5FDC543A",
+            "locus_tag": "APC-EX15:2100",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 16,
+            "shared_sram_ms": 0.216,
+            "sram_bandwidth_gbs": 0.57,
+            "reference_seq": "AACATACGCCCACACATGTAGAAGTTCTCGCGCCGCGGTCTCGTAGCAGCTCATTGTCATCTATTGTTGCAGGGAAGTGCTCGC",
+            "query_seq": "AACAGACGCCCACACATGTTGAAGTTATCGTCCCGCGGTCTCGTAGAAGCTCATTGTCATCAATTGTAGCAGGGAAGTGCTCGC",
+            "complement_seq": "TTGTCTGCGGGTGTGTACAACTTCAATAGCAGGGCGCCAGAGCATCTTCGAGTAACAGTAGTTAACATCGTCCCTTCACGAGCG",
+            "mismatch_count": 8,
+            "identity_pct": 90.48,
+            "pam_index": 35,
+            "peak_severity": 91.6,
+            "gc_content_pct": 50.08,
+            "snps": [
+                {
+                    "position": 4,
+                    "ref_base": "T",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 31,
+                    "severity": 13.2
+                },
+                {
+                    "position": 19,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 16,
+                    "severity": 55.2
+                },
+                {
+                    "position": 26,
+                    "ref_base": "C",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 9,
+                    "severity": 74.8
+                },
+                {
+                    "position": 30,
+                    "ref_base": "C",
+                    "query_base": "T",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 5,
+                    "severity": 73.96
+                },
+                {
+                    "position": 31,
+                    "ref_base": "G",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 46,
+                    "ref_base": "C",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 11,
+                    "severity": 69.2
+                },
+                {
+                    "position": 61,
+                    "ref_base": "T",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 9,
+                    "severity": 74.8
+                },
+                {
+                    "position": 67,
+                    "ref_base": "T",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 3,
+                    "severity": 91.6
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.5632252
+        },
+        {
+            "record_id": "MST_663545C5",
+            "locus_tag": "BRCA1-EX11:2160",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 15,
+            "shared_sram_ms": 0.447,
+            "sram_bandwidth_gbs": 0.27,
+            "reference_seq": "GCTCCTCCCAATGGGTTTAAGGGTGGGGGACCAACCGAATAAGGTCAAGGATGGCAGATTGGGGATCCTTGTGTTTACGTCCGA",
+            "query_seq": "GCTCCTCCCAATGGGTTTAGGGGTGGGAGACCACCCGTATAAGGTCAATAATGGCAGATTGGGGATCCTTGTGTTTACGTCCAG",
+            "complement_seq": "CGAGGAGGGTTACCCAAATCCCCACCCTCTGGTGGGCATATTCCAGTTATTACCGTCTAACCCCTAGGAACACAAATGCAGGTC",
+            "mismatch_count": 8,
+            "identity_pct": 90.48,
+            "pam_index": 11,
+            "peak_severity": 97.2,
+            "gc_content_pct": 50.22,
+            "snps": [
+                {
+                    "position": 19,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 0,
+                    "severity": 86.0
+                },
+                {
+                    "position": 27,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 1,
+                    "severity": 83.59
+                },
+                {
+                    "position": 33,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 7,
+                    "severity": 80.4
+                },
+                {
+                    "position": 37,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 48,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 1,
+                    "severity": 97.2
+                },
+                {
+                    "position": 49,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 2,
+                    "severity": 81.18
+                },
+                {
+                    "position": 82,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 21,
+                    "severity": 35.43
+                },
+                {
+                    "position": 83,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 22,
+                    "severity": 33.02
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.8513467
+        },
+        {
+            "record_id": "MST_109A8ED3",
+            "locus_tag": "TP53-EX07:2220",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 7,
+            "shared_sram_ms": 0.137,
+            "sram_bandwidth_gbs": 0.89,
+            "reference_seq": "CCGTCAGTGTTATGACGGTACCGGACCCAGGGGCAGTGAAATTGGTTTCTCGAGTCGTCTGGTTGAGAAAGACCATTATCACAT",
+            "query_seq": "CCGTCAGTGTTTTGACGGTACCGGACCCGGGGGCAGTGAAATTGGTTTCTCGATTCGTCTGGTTAAGAAAGACCATTATCACAT",
+            "complement_seq": "GGCAGTCACAAAACTGCCATGGCCTGGGCCCCCGTCACTTTAACCAAAGAGCTAAGCAGACCAATTCTTTCTGGTAATAGTGTA",
+            "mismatch_count": 4,
+            "identity_pct": 95.24,
+            "pam_index": 15,
+            "peak_severity": 88.8,
+            "gc_content_pct": 49.88,
+            "snps": [
+                {
+                    "position": 11,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 28,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 0,
+                    "severity": 86.0
+                },
+                {
+                    "position": 53,
+                    "ref_base": "G",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 6,
+                    "severity": 83.2
+                },
+                {
+                    "position": 64,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 5,
+                    "severity": 73.96
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.8605563
+        },
+        {
+            "record_id": "MST_32F6724E",
+            "locus_tag": "EGFR-EX19:2280",
+            "worker_node": "Worker-c68cbdb5-cbc4-4451-8aee-b72649ef40f8",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 11,
+            "shared_sram_ms": 0.265,
+            "sram_bandwidth_gbs": 0.46,
+            "reference_seq": "ATAGCCACAGACCAGTCATCTGTTACTTTTAAGGGCCTCAAGGCAGGCTATTGCTAGGCAACTAGGTTACTCGAGGAAACGGGA",
+            "query_seq": "CTAACCACTGACCAGTGATCTGTTACTTTTAAGGGCATCAAGGCAGGCTATTGCTTGGCAACTAGGTAACTCGAGGAGACGGGA",
+            "complement_seq": "GATTGGTGACTGGTCACTAGACAATGAAAATTCCCGTAGTTCCGTCCGATAACGAACCGTTGATCCATTGAGCTCCTCTGCCCT",
+            "mismatch_count": 8,
+            "identity_pct": 90.48,
+            "pam_index": 31,
+            "peak_severity": 100.0,
+            "gc_content_pct": 50.1,
+            "snps": [
+                {
+                    "position": 0,
+                    "ref_base": "A",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 31,
+                    "severity": 13.2
+                },
+                {
+                    "position": 3,
+                    "ref_base": "G",
+                    "query_base": "A",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 28,
+                    "severity": 18.58
+                },
+                {
+                    "position": 8,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 23,
+                    "severity": 35.6
+                },
+                {
+                    "position": 16,
+                    "ref_base": "C",
+                    "query_base": "G",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 15,
+                    "severity": 58.0
+                },
+                {
+                    "position": 36,
+                    "ref_base": "C",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 55,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 0,
+                    "severity": 100.0
+                },
+                {
+                    "position": 67,
+                    "ref_base": "T",
+                    "query_base": "A",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 4,
+                    "severity": 88.8
+                },
+                {
+                    "position": 77,
+                    "ref_base": "A",
+                    "query_base": "G",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 2,
+                    "severity": 81.18
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.8697745
+        },
+        {
+            "record_id": "MST_09E9AF04",
+            "locus_tag": "KRAS-EX02:2340",
+            "worker_node": "Worker-3775126f-d783-46fa-aa0c-cec7766ccc7e",
+            "chunk_size_mb": 0.125,
+            "crc32_verified": true,
+            "gpu_matches": 13,
+            "shared_sram_ms": 0.128,
+            "sram_bandwidth_gbs": 0.95,
+            "reference_seq": "CGTAAGCTAGGAGATTAACTCGGTTGTGATTCGGGTTATGCGGTGTTCTTCACGCCCCGGATTACAATGCACGAGTAGCGCTGG",
+            "query_seq": "CGTAAGCTAGGAGATTAACTCGGTTGCGATTCGGGTTATGCGGTGTTCTTCACGCCCCGGATTACTATGCACGAGTAGCGCTCG",
+            "complement_seq": "GCATTCGATCCTCTAATTGAGCCAACGCTAAGCCCAATACGCCACAAGAAGTGCGGGGCCTAATGATACGTGCTCATCGCGAGC",
+            "mismatch_count": 3,
+            "identity_pct": 96.43,
+            "pam_index": 8,
+            "peak_severity": 97.2,
+            "gc_content_pct": 50.08,
+            "snps": [
+                {
+                    "position": 26,
+                    "ref_base": "T",
+                    "query_base": "C",
+                    "sub_class": "TRANSITION",
+                    "pam_distance": 5,
+                    "severity": 73.96
+                },
+                {
+                    "position": 65,
+                    "ref_base": "A",
+                    "query_base": "T",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 8,
+                    "severity": 77.6
+                },
+                {
+                    "position": 82,
+                    "ref_base": "G",
+                    "query_base": "C",
+                    "sub_class": "TRANSVERSION",
+                    "pam_distance": 1,
+                    "severity": 97.2
+                }
+            ],
+            "schema_version": "v3.0.0-unified",
+            "timestamp": 122742.8771656
+        }
+    ]
+}
