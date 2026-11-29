@@ -42,3 +42,6 @@ data/synthetic/
 *.swo
 .DS_Store
 Thumbs.db
+data/dask_spill/
+*.lock
+*.sha256
