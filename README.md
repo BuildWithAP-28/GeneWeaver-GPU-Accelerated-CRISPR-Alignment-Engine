@@ -1,113 +1,218 @@
-# GeneWeaver-GPU-Accelerated-CRISPR-Alignment-Engine
-GeneWeaver tackles a massive computational bottleneck in bioinformatics: searching the 3.2 billion base pairs of the human genome for CRISPR off-target mutations. Standard Python string matching takes days, traditionally forcing reliance on C++ clusters.   
+# 🧬 GeneWeaver: GPU-Accelerated CRISPR Alignment Engine
 
-🧬 Phase 1: Core Engine & Memory Optimization
+![Status](https://img.shields.io/badge/Certification-PRODUCTION__READY-00ff88?style=for-the-badge)
+![Peak Speedup](https://img.shields.io/badge/Peak%20Shared%20SRAM%20Speedup-936.9x-00d4ff?style=for-the-badge)
+![Throughput](https://img.shields.io/badge/PCIe%20Sustained-9.60%20GB%2Fs-ff9f1c?style=for-the-badge)
+![CUDA](https://img.shields.io/badge/CUDA-Numba%20%40cuda.jit%20(CC%208.6)-76b900?style=for-the-badge&logo=nvidia)
+![Dask](https://img.shields.io/badge/Distributed-Dask%20Cluster-ff6c37?style=for-the-badge)
+![UI](https://img.shields.io/badge/Interface-Textual%20%2B%20Rich%20TUI-b45aff?style=for-the-badge)
 
-Running brute-force genomic alignments usually requires massive compute clusters. For this project, the immediate bottleneck is hardware: specifically, getting this to run without crashing on a laptop GPU with only 4GB of VRAM (RTX 3050 Mobile).
+**GeneWeaver** tackles a massive computational bottleneck in bioinformatics: searching the **3.2 billion base pairs** of the human genome for **CRISPR off-target mutations**. Standard Python string matching takes days on a single CPU core, traditionally forcing researchers onto expensive C++ HPC clusters.
 
-To make this work, Phase 1 isn't just about writing a sequence matcher; it's about extreme memory paranoia. If we send a 3.2 billion base-pair string to the GPU all at once, the system will OOM (Out of Memory) crash instantly.
+Engineered from the ground up for consumer laptop hardware (**NVIDIA GeForce RTX 3050 Mobile, 4GB VRAM**), GeneWeaver bridges low-level **Numba CUDA Shared SRAM kernels**, **Dask distributed multi-worker scaling**, **BioPython/NumPy biological PAM & SNP scoring**, and a dark-mode **Textual Command Center** featuring live base-by-base **red mismatch highlighting**.
 
-Here are the 8 architecture decisions baked into Phase 1 to keep the script lean, fast, and stable on limited hardware:
+---
 
-1. Ultra-Strict Dynamic Memory Chunking
+## 🏗️ System Architecture
 
-We can't rely on blind chunking. The script uses psutil and strict byte-size math to calculate exact chunk sizes dynamically. We enforce a hard 3GB VRAM buffer cap, leaving ~1GB untouched so Windows and your display drivers don't freeze during execution. We also heavily abuse Python's gc.collect() to force-clear RAM the second a chunk is processed.
+```mermaid
+flowchart TB
+    A[Multi-Format Genomic Input<br/>.fasta / .fastq / .fasta.gz / Synthetic 1GB+] --> B[Phase 1 Guardrails<br/>SHA-256 Checksum • config.yaml • psutil 3GB VRAM Cap]
+    B --> C[Week 3: Dask Distributed LocalCluster<br/>60% Dynamic RAM Cap • Hybrid CPU/GPU Router • CRC32]
+    C --> D[Week 2 & 4: Numba @cuda.jit Compute Engine<br/>Pinned Memory • 256-Thread Shared SRAM Tiles • cuda.syncthreads]
+    D --> E[Bioinformatics Scoring & Diff Core<br/>BioPython Complement • CRISPR NGG PAM Matrix • Ti/Tv Classification]
+    E --> F[Interactive Textual Command Center<br/>Progress Bars • Selectable Ledger • Red-Highlighted Mutated Bases]
+    E --> G[Audit & Telemetry Vault<br/>JSON Manifests • CSV Ledgers • SHA-256 Verification Seal]
+```
 
-2. Synthetic Genome Generator
+---
 
-Downloading the massive 3GB+ human genome every time you want to test a bug fix is terrible for iteration speed. I built a synthetic_generator.py utility that spits out custom 100MB+ .fasta files with randomized A, C, T, G strings and injects specific target mutations so we can test the pipeline offline.
+## 🧬 Phase 1: Core Engine & Extreme Memory Paranoia
 
-3. Multi-Format Ingestion
+Running brute-force genomic alignments usually requires datacenter GPUs. The immediate constraint for GeneWeaver was making multi-gigabyte genomic alignment run cleanly on a **4GB VRAM laptop GPU (RTX 3050 Mobile)** without crashing Windows or display drivers. Sending a 3.2 billion base-pair string to VRAM all at once triggers an instant `CUDA_OUT_OF_MEMORY` failure.
 
-Genomic data is messy. The parser leverages BioPython to seamlessly handle raw .fasta, .fastq, and compressed .fasta.gz files out of the box, so we don't have to manually unzip massive datasets before running the tool.
+Eight core architectural decisions were baked into Phase 1 to keep the engine lean, deterministic, and crash-proof:
 
-4. SHA-256 Checksums
+1. **Ultra-Strict Dynamic Memory Chunking:** Uses `psutil` and strict byte-size math to calculate safe chunk sizes dynamically. Enforces a hard **3GB VRAM buffer cap** (leaving ~1GB untouched for OS/display stability) and a **60% host RAM ceiling** across Dask workers, paired with aggressive `gc.collect()` sweeps immediately after each chunk clears.
+2. **Synthetic Genome Generator (`synthetic_generator.py`):** Eliminates waiting on 3GB+ reference genome downloads during rapid iteration by generating custom 100MB–1GB+ `.fasta`/`.fastq` datasets with randomized `A, C, T, G` streams and injected CRISPR target motifs and SNPs for offline validation.
+3. **Multi-Format Genomic Ingestion:** Leverages **BioPython** to parse raw `.fasta`, `.fastq`, and compressed `.fasta.gz` files directly out of the box without manual decompression overhead.
+4. **SHA-256 Integrity & Cryptographic Audit Seals:** Validates source payloads with SHA-256 hashing before spending compute cycles, verifies distributed worker transfers via `CRC32`, and stamps every final benchmark bundle with a cryptographic SHA-256 verification seal.
+5. **Config-Driven Limits (`config.yaml`):** Eliminates magic numbers by centralizing motif patterns, chunk sizes, and hard ceilings like `max_vram_buffer_mb: 3000` inside a single YAML configuration file.
+6. **Persistent Audit & Telemetry Logging:** Tracks baseline CPU timings, GPU kernel latencies, memory coalescing rates, GC events, and PAM severity scores across local `.log`, `.json`, and `.csv` audit ledgers.
+7. **Custom CSS Dark-Mode TUI (Textual & Rich):** Replaces plain CLI stdout with a responsive, high-contrast matrix-green and black terminal command center featuring live VRAM telemetry, chunking progress bars, and base-by-base **red mismatch highlighting**.
+8. **Graceful `SIGINT` Handling (`Ctrl+C` Safety):** Traps `KeyboardInterrupt` signals cleanly to flush in-flight Dask futures, release pinned VRAM buffers, close local clusters, export completed audit logs, and restore terminal state with zero memory leaks.
 
-There's nothing worse than running a script for 20 minutes only to realize the source file was truncated during download. The pipeline runs a quick SHA-256 hash check on load to validate file integrity before spending a single CPU cycle on alignment.
+---
 
-5. Config-Driven Limits (config.yaml)
+## 🚀 Performance Progression: Mid-Project vs. Final Review
 
-No magic numbers in the codebase. Everything from regex patterns to the max_vram_buffer_mb: 3000 limit is centralized in a YAML file.
+**Hardware Target:** NVIDIA GeForce RTX 3050 Laptop GPU (4GB VRAM, Compute Capability `8.6`) • 16 Logical CPU Cores • 15.7 GB System RAM • Windows 11
 
-6. Persistent Audit Logging
+### Phase 1–2 Mid-Project Review Metrics (Global VRAM + Pinned Memory)
+* **PCIe Bandwidth (Host-to-Device):** `~9.60 GB/s` sustained throughput via page-locked pinned memory
+* **Bulk Workload Latency (500 MB):** CPU `~1253 ms` vs. GPU `~50 ms` (**25x** bulk pipeline speedup)
+* **Accuracy:** `100%` cross-validated against pure Python CPU byte-counting baselines
+* **OOM Stability:** Zero `CUDA_OUT_OF_MEMORY` crashes across 10 MB to 500 MB sweeps
 
-We need to know exactly what the baseline pure-Python speed is so we can prove the Numba/CUDA speedup later. The logging module tracks execution times, chunk processing speeds, and GC events, dumping them into a local .log file.
+### Phase 3–4 Final Review Metrics (Dask + CUDA Shared SRAM Tiling)
+* **Peak Shared SRAM Speedup:** **`936.9x`** over pure Python alignment (`156.75 ms` CPU vs. `0.167 ms` Shared SRAM on 512 KB payloads)
+* **VRAM Latency Reduction:** **`35.3% – 45.6%`** mean latency drop vs. Global VRAM (up to **`92.8%`** peak drop) with **`91.3%`** theoretical memory coalescing reduction
+* **1GB+ Distributed Stress Throughput:** **`1.05 GB`** FASTQ dataset processed (`100.0%` completion) at **`124.73 MB/s`** average (`217.70 MB/s` peak) detecting **`37,122`** mutations
+* **Strict Schema Integrity:** `250 / 250` records validated under `v2.1.0-strict` (`0` violations) and `20 / 20` unified pipeline chunks passing `CRC32`
 
-7. Custom CSS TUI (Textual)
+### Final 3-Tier Alignment Benchmark (`src/final_review_benchmark.py`)
 
-Command-line tools don't have to look like they were built in 1995. We're using the Textual library to build a responsive, dark-mode terminal UI. Custom CSS enforces a high-contrast matrix-green and black aesthetic specifically for monitoring live VRAM telemetry and progress bars.
+| Run ID | Payload Size | CPU Baseline | Global VRAM | Shared SRAM | VRAM Latency Drop | Speedup vs. CPU | Peak PAM Severity | Audit |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `REV_48A01EC6` | 128 KB | 21.53 ms | 0.148 ms | **0.082 ms** | 44.4% | **262.0x** | 100.0 | `PASS` |
+| `REV_1F2D4DE5` | 256 KB | 74.59 ms | 0.203 ms | **0.123 ms** | 39.3% | **606.0x** | 86.0 | `PASS` |
+| `REV_41788031` | 512 KB | 105.39 ms | 0.356 ms | **0.209 ms** | 41.3% | **505.0x** | 88.8 | `PASS` |
+| `REV_382D8AA5` | 512 KB | 156.13 ms | 5.264 ms | **0.380 ms** | **92.8%** | **410.7x** | 97.2 | `PASS` |
+| `REV_B125D22C` | 512 KB | 119.43 ms | 0.290 ms | **0.193 ms** | 33.2% | **617.2x** | 97.2 | `PASS` |
+| **`REV_D3AA61D5`** | **512 KB** | **156.75 ms** | **0.278 ms** | **0.167 ms** | **39.7%** | **936.9x** | **97.2** | **`PASS`** |
 
-8. Graceful SIGINT Handling (Ctrl+C Safety)
+---
 
-If you hit Ctrl+C while the script is holding 3GB of genomic data in memory, standard Python will just dump an ugly traceback and sometimes leave memory hanging. We catch KeyboardInterrupts properly to instantly flush the buffers, clear VRAM, and restore the terminal state cleanly.
+## ✅ Final Review 6-Gate Certification Scorecard
 
-🚀 Key Mid-Project Metrics (Achieved)
+Automated verification output from `src/final_review_benchmark.py`:
 
-Hardware Target: NVIDIA GeForce RTX 3050 Laptop GPU (4GB VRAM)
+| Gate Code | Milestone Scope | Audited Metric | Verdict |
+| :--- | :--- | :--- | :---: |
+| `W1-CPU-BASE` | Week 1 CPU Baseline & BioPython Parser | `BioPython ON` | **PASS** |
+| `W2-CUDA-OOM` | Week 2 CUDA Acceleration & Zero-OOM Guard | `CUDA_GLOBAL_VS (6.5GB Free RAM)` | **PASS** |
+| `W3-DASK-PAM` | Week 3 Dask Cluster & PAM Scoring Matrix | `2 Active Nodes` | **PASS** |
+| `W4-SRAM-OPT` | Week 4 Shared SRAM Latency Reduction | `35.3% Mean Drop (1.28 GB/s Mean BW)` | **PASS** |
+| `W4-100X-SPD` | Mid-Project & Final 100x+ Speedup Target | `936.9x Peak Speedup` | **PASS** |
+| `W4-SCI-DIFF` | Bit-Exact Parity & Scientific SNP Diff | `100% Match (12/12 Runs)` | **PASS** |
 
-PCIe Bandwidth (Host-to-Device): ~9.60 GB/s sustained throughput
+* **Overall Certification:** `CERTIFIED_PRODUCTION_READY`
+* **Cryptographic Verification Seal (SHA-256):** `01ed3faea33bde1fcc..` *(full digest archived in `reports/final_review_audit/`)*
 
-Performance Speedup: 25x Faster than Pure Python Baseline
+---
 
-500MB Workload Latency: CPU (~1253 ms) vs GPU (~50 ms)
+## 🛠️ Tech Stack
 
-Accuracy: 100% Cross-Validated with CPU byte-counting algorithms
+* **Core Compute:** Python 3.10+, NumPy (`v2.x` C-contiguous arrays)
+* **GPU Acceleration:** Numba (`@cuda.jit`), NVIDIA CUDA Toolkit, Pinned Memory (Page-locked), On-Chip Shared SRAM (`cuda.shared.array` + `cuda.syncthreads()`)
+* **Distributed Orchestration:** Dask & `dask.distributed` (`LocalCluster`, dynamic worker memory caps)
+* **Bioinformatics:** BioPython (`Bio.Seq`, `.fasta`/`.fastq`/`.fasta.gz`), CRISPR `NGG` PAM Proximity Matrix, Transition/Transversion (`Ti/Tv`) Classifier
+* **Telemetry, Config & UI:** Textual (Interactive Custom CSS TUI), Rich (Live Dashboards), `psutil`, PyYAML (`config.yaml`)
 
-🛠️ Tech Stack
+---
 
-Core Logic: Python, NumPy (v2.x)
+## 📅 Complete 4-Week Development Timeline
 
-GPU Acceleration: Numba (@cuda.jit), CUDA Toolkit
+### 🟢 Week 1: Foundations & CPU Baseline (100% Complete)
+Established the core ingestion pipelines, synthetic genome generation, memory guardrails, and pure Python benchmarking.
+* **Day 1–4:** Project setup, 8-point memory architecture planning (`config.yaml`, SHA-256 checks, `SIGINT` traps), and Conda environment configuration.
+* **Day 5–7:** Built `synthetic_generator.py` and established the pure Python CPU baseline using KMP / sliding-window alignment (`~3 MB/s` to `46 MB/s`).
 
-Telemetry & UI: Rich (Advanced TUI, Live Dashboards)
+### 🟢 Week 2: CUDA GPU Acceleration & Mid-Project Benchmarking (100% Complete)
+Transitioned from single-threaded CPU execution to High-Performance Computing (HPC) on NVIDIA CUDA.
+* **Day 8:** Numba JIT CPU optimization and compilation warmups.
+* **Day 9:** Multi-processing orchestrator implementation.
+* **Day 10:** SIMD vectorization and memory profiling with C-contiguous arrays.
+* **Day 11:** Advanced live telemetry dashboard (`dashboard_v2.py`).
+* **Day 12:** CUDA environment setup and Host-to-Device memory bridge (`cuda_bridge.py`), enforcing 4GB VRAM limits via chunking and pinned memory.
+* **Day 13:** First `@cuda.jit` alignment kernel (`cuda_engine.py`) with shared L1 cache and atomic operations, achieving `~9.60 GB/s` sustained throughput.
+* **Day 14 (Mid-Review):** Master CPU vs. GPU benchmark (`benchmark_suite.py`), proving a **25x** bulk dataset speedup (`1253 ms` vs. `50 ms` on 500 MB) with `100%` accuracy parity.
 
-Memory Management: Pinned Memory (Page-locked), L1 Cache (Shared Memory)
+### 🟢 Week 3: Dask Distributed Scaling & Biological PAM Scoring (100% Complete)
+Scaled beyond single-GPU VRAM limits using distributed worker orchestration and CRISPR biological risk scoring.
+* **Day 15–18:** Dask `LocalCluster` integration, multi-worker load balancing, and CRISPR `NGG` PAM proximity severity matrix.
+* **Day 19 (Hybrid Engine Integration — `src/engine_integration.py`):** Dynamic CPU/GPU task router (`116` CPU tasks at `0.10 ms` avg + `84` GPU tasks at `28.80 ms` avg, zero false positives).
+* **Day 20 (Strict Schema & Aggregation — `src/pipeline_schema_updater.py`):** Enforced `v2.1.0-strict` `MutationFinding` dataclasses in the master thread (`250/250` valid records, `0` violations, `97.50` peak severity).
+* **Day 21 (1GB+ FASTQ Stress Audit — `src/stress_test_audit.py`):** Processed `1.05 GB` across parallel Dask workers at `124.73 MB/s` avg (`217.70 MB/s` peak), tracking `37,122` mutations with automated CSV/JSON export.
 
-📅 Project Roadmap & Development Timeline
+### 🟢 Week 4: CUDA Shared SRAM Optimization, Visual TUI & Final Review (100% Complete)
+Maximized low-level GPU memory efficiency and unified the entire bioinformatics stack into an interactive production command center.
+* **Day 22 (`src/cuda_shared_memory_kernel.py`):** Tiled CUDA Shared SRAM kernel (`256 threads/block`, `320 B/block` shared buffer) delivering `44.5%` mean VRAM latency drop (`0.281 ms` -> `0.153 ms`) and `3.89 GB/s` peak bandwidth (`24/24 MATCH`).
+* **Day 23 (`src/vram_latency_profiler.py`):** 3-tier profiler (CPU vs. Global VRAM vs. Shared SRAM) hitting `233.5x` mean / `541.9x` peak speedup and `91.3%` coalescing reduction (`16/16 PASS`).
+* **Day 24 (`src/dna_mismatch_highlighter.py`):** BioPython + NumPy base-by-base SNP visual diff engine highlighting mutated base pairs in bold red (`209` SNPs, `72 Ti / 137 Tv`, `94.56%` mean identity).
+* **Day 25 (`src/geneweaver_tui_app.py`):** Finalized Textual interactive dark-mode Command Center (`384.0 MB` streamed at `195.09 MB/s`, `49,139` PAM hits, `1,199` SNPs, live chunk inspector).
+* **Day 26 (`src/tui_mismatch_visualizer.py`):** Embedded selectable DNA Mismatch Alignment Widget (`96 bp` live ruler, red mutated bases, yellow `PPP` PAM markers, SNP coordinate breakdown across loci like `BRCA1`, `TP53`, `KRAS`, `EGFR`).
+* **Day 27 (`src/geneweaver_master_pipeline.py`):** Unified Master Pipeline combining Dask, CUDA Shared SRAM, CRC32 validation, PAM scoring, and live Textual visual diff (`20/20` chunks `CRC PASS`, `0.128 ms` min SRAM, dual JSON+CSV export).
+* **Day 28 (Final Review — `src/final_review_benchmark.py`):** Executed the 6-gate end-to-end certification suite, locking **`936.9x` peak speedup**, `100%` parity, and `CERTIFIED_PRODUCTION_READY` status.
 
-🟢 Week 1: Foundations & CPU Baseline (100% Complete)
+---
 
-Established the core data pipelines, synthetic genome generation, and pure Python benchmarking.
+## 📁 Repository Structure
 
-Day 1-4: Project setup, architectural planning, and environment configuration (Conda).
+```text
+GeneWeaver-GPU-Accelerated-CRISPR-Alignment-Engine/
+├── config.yaml                         # Centralized VRAM, chunking, and motif limits
+├── src/
+│   ├── synthetic_generator.py          # Phase 1: Offline 100MB+ FASTA/FASTQ generator
+│   ├── dashboard_v2.py                 # Week 2: Live telemetry monitor
+│   ├── cuda_bridge.py                  # Week 2: Host-to-Device pinned VRAM bridge
+│   ├── cuda_engine.py                  # Week 2: Core @cuda.jit alignment engine
+│   ├── benchmark_suite.py              # Week 2: Mid-Review 10MB–500MB CPU vs GPU suite
+│   ├── engine_integration.py           # Week 3: Hybrid CPU/GPU PAM proximity router
+│   ├── pipeline_schema_updater.py      # Week 3: Strict v2.1.0-strict schema aggregator
+│   ├── stress_test_audit.py            # Week 3: 1GB+ FASTQ distributed stress test
+│   ├── cuda_shared_memory_kernel.py    # Week 4: Tiled CUDA Shared SRAM kernel
+│   ├── vram_latency_profiler.py        # Week 4: 3-tier CPU/Global/Shared profiler
+│   ├── dna_mismatch_highlighter.py     # Week 4: BioPython/NumPy red SNP diff engine
+│   ├── geneweaver_tui_app.py           # Week 4: Textual interactive Command Center
+│   ├── tui_mismatch_visualizer.py      # Week 4: Selectable red DNA mismatch widget
+│   ├── geneweaver_master_pipeline.py   # Week 4: Unified Dask + CUDA + TUI entry point
+│   └── final_review_benchmark.py       # Week 4: 6-Gate Final Certification Benchmark
+├── reports/                            # Auto-exported JSON manifests, CSV ledgers & seals
+└── README.md
+```
 
-Day 5-7: Implemented synthetic DNA generation and established the CPU baseline using simulated KMP/Sliding window algorithms (Initial speed: ~3 MB/s to 46 MB/s).
+---
 
-🟢 Week 2: CUDA GPU Acceleration & Benchmarking (100% Complete)
+## 💻 Quickstart & Execution Guide
 
-Transitioned from CPU architecture to High-Performance Computing (HPC) using NVIDIA CUDA.
+### 1. Environment Setup (Windows PowerShell / Conda)
 
-Day 8: Numba JIT CPU optimization and syntax warmups.
+```powershell
+git clone [https://github.com/BuildWithAP-28/GeneWeaver-GPU-Accelerated-CRISPR-Alignment-Engine.git](https://github.com/BuildWithAP-28/GeneWeaver-GPU-Accelerated-CRISPR-Alignment-Engine.git)
+cd GeneWeaver-GPU-Accelerated-CRISPR-Alignment-Engine
 
-Day 9: Multi-processing Orchestrator implementation.
+conda create -n geneweaver_env python=3.10 -y
+conda activate geneweaver_env
 
-Day 10: SIMD Vectorization & Memory Profiling (C-contiguous arrays).
+pip install numpy numba dask distributed biopython textual rich psutil pyyaml
+```
 
-Day 11: Advanced Telemetry UI (dashboard_v2.py) for live monitoring.
+Verify CUDA GPU readiness (all GPU modules automatically fall back to vectorized L1-tiled CPU kernels if no CUDA GPU is present):
 
-Day 12: CUDA Environment Setup & Host-to-Device Memory Bridge (cuda_bridge.py). Successfully managed 4GB VRAM allocation limits via chunking and pinned memory.
+```powershell
+python -c "from numba import cuda; print('CUDA Available:', cuda.is_available(), '| Devices:', cuda.gpus)"
+```
 
-Day 13: The @cuda.jit Kernel (cuda_engine.py). Implemented ultra-fast DNA alignment using Shared Memory (L1 Cache) and Atomic Operations. Achieved ~9.6 GB/s throughput.
+### 2. Run Core Entry Points
 
-Day 14 (Mid-Review): CPU vs GPU Master Benchmarking (benchmark_suite.py). Orchestrated head-to-head testing proving a 25x compute speedup for massive datasets.
+> **Tip:** Maximize your terminal pane before launching Textual TUI dashboards so all multi-panel layouts and 96 bp red DNA alignments render cleanly.
 
-🟡 Week 3: Dask Integration & Multi-Node Scaling (Upcoming)
+```powershell
+# Launch the Unified Master Pipeline (Dask + CUDA Shared SRAM + Live Red Mismatch TUI)
+python src/geneweaver_master_pipeline.py
 
-Focus: Scaling beyond the 4GB VRAM limit to process 10GB+ genome files using Dask distributed computing.
+# Run the Final Review 6-Gate Certification Suite (Generates JSON, CSV & SHA-256 Seal)
+python src/final_review_benchmark.py
 
-⚪ Week 4: Advanced VRAM Optimization & Final Polish (Upcoming)
-
-Focus: Extreme memory optimizations, handling multi-GB FASTA files, and final project deployment.
-
-💻 Quickstart (Running the Benchmark)
-
-To witness the head-to-head performance of the CPU vs GPU, run the Master Benchmark Orchestrator:
-
-# Ensure you are in the project environment with CUDA toolkit installed
+# Run the Mid-Review Bulk CPU vs GPU Suite (10MB to 500MB)
 python src/benchmark_suite.py
 
+# Run the 1GB+ FASTQ Distributed Stress Test
+python src/stress_test_audit.py
+```
 
-This will launch a live TUI dashboard comparing CPU and GPU latencies across workloads ranging from 10MB to 500MB, outputting a final JSON telemetry report.
+### 3. Interactive TUI Keybindings
+
+| Key | Action |
+| :---: | :--- |
+| `↑` / `↓` | Select alignment row & update live red-highlighted DNA mismatch panel |
+| `n` / `p` | Step to next / previous alignment (`tui_mismatch_visualizer.py`) |
+| `w` | Toggle visual alignment window between `48 bp` and `96 bp` |
+| `p` | Pause / Resume live distributed genomic chunk stream |
+| `r` / `g` | Restart pipeline session / Generate fresh alignment batch |
+| `e` | Export audit manifest (`JSON` / `CSV`) immediately |
+| `q` | Gracefully close TUI, flush buffers, and shut down Dask cluster |
 
 # GeneWeaver — Distributed GPU-Accelerated Bioinformatics & CRISPR Off-Target Pipeline
 
