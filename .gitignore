@@ -1,23 +1,44 @@
-# Python caches
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+.Python
 
-# Local Workspace Environment
-geneweaver_env/
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
 .env
+.venv/
+venv/
+env/
+ENV/
+geneweaver_env/
 
-# Data, Reports and Logs
-data/
-logs/
-reports/
-*.fasta
-*.fasta.gz
-*.fastq
+dask-worker-space/
+.numba_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
 *.log
-*.json
-*.csv
+logs/
 
-# OS generated files
+*.fasta
+*.fastq
+*.fa
+*.fq
+*.fasta.gz
+*.fastq.gz
+data/raw/
+data/synthetic/
+
+.vscode/
+.idea/
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
