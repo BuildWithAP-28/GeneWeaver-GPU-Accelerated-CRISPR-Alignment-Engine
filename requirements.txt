@@ -7,3 +7,4 @@ textual>=0.70.0
 rich>=13.7.0
 psutil>=5.9.8
 PyYAML>=6.0.1
+fpdf2>=2.7.9
